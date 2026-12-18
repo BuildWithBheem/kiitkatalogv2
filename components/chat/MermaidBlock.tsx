@@ -24,14 +24,6 @@ export function MermaidBlock({ code }: MermaidBlockProps) {
     import("mermaid")
       .then(async (mod) => {
         const mermaid = mod.default;
-        mermaid.initialize({
-          startOnLoad: false,
-          theme: resolvedTheme === "dark" ? "dark" : "neutral",
-          securityLevel: "strict",
-          maxTextSize: 50000,
-          flowchart: { htmlLabels: false },
-          htmlLabels: false,
-        });
         const { svg: rendered } = await mermaid.render(diagramId, code);
         if (!cancelled)
           {
