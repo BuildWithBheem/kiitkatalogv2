@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { verifyUserAuth } from "@/lib/auth";
 import { isAiEnabled } from "@/lib/feature-flags";
 
 export async function POST() {
@@ -7,6 +8,11 @@ export async function POST() {
       { error: "AI assistant is disabled." },
       { status: 404 }
     );
+  }
+
+  const { error } = await verifyUserAuth();
+  if (error) {
+    return error;
   }
 
   return NextResponse.json(
